@@ -462,7 +462,9 @@ void bind_PlaceDB(pybind11::module& m)
         .def("routingGridOrigin", (DREAMPLACE_NAMESPACE::PlaceDB::coordinate_type (DREAMPLACE_NAMESPACE::PlaceDB::*)(DREAMPLACE_NAMESPACE::Direction1DType) const) &DREAMPLACE_NAMESPACE::PlaceDB::routingGridOrigin)
         .def("routingTileSize", (DREAMPLACE_NAMESPACE::PlaceDB::coordinate_type (DREAMPLACE_NAMESPACE::PlaceDB::*)(DREAMPLACE_NAMESPACE::Direction1DType) const) &DREAMPLACE_NAMESPACE::PlaceDB::routingTileSize)
         .def("routingBlockagePorosity", &DREAMPLACE_NAMESPACE::PlaceDB::routingBlockagePorosity)
-        .def("numRoutingTracks", (DREAMPLACE_NAMESPACE::PlaceDB::index_type (DREAMPLACE_NAMESPACE::PlaceDB::*)(DREAMPLACE_NAMESPACE::Direction1DType, DREAMPLACE_NAMESPACE::PlaceDB::index_type) const) &DREAMPLACE_NAMESPACE::PlaceDB::numRoutingTracks)
+        .def("numRoutingTracks", [](DREAMPLACE_NAMESPACE::PlaceDB const& db, DREAMPLACE_NAMESPACE::Direction1DType d, DREAMPLACE_NAMESPACE::PlaceDB::index_type layer) {
+            return db.numRoutingTracks(static_cast<DREAMPLACE_NAMESPACE::PlanarDirectEnum::PlanarDirectType>(d), layer);
+        })
         .def("adjustParams", &DREAMPLACE_NAMESPACE::PlaceDB::adjustParams)
         ;
 }
