@@ -124,6 +124,11 @@ function(add_pytorch_extension target_name)
   target_include_directories(${target_name} PRIVATE ${ARG_EXTRA_INCLUDE_DIRS})
   if (TORCH_ENABLE_CUDA AND CUDA_SRCS)
     target_link_libraries(${target_name} PRIVATE ${target_name}_cuda_tmp ${ARG_EXTRA_LINK_LIBRARIES} torch ${TORCH_PYTHON_LIBRARY})
+    if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+      # Keep CUB's static caches and their initialization guards in the same module.
+      target_link_options(${target_name} PRIVATE
+        "LINKER:--exclude-libs,$<TARGET_FILE_NAME:${target_name}_cuda_tmp>")
+    endif()
   else()
     target_link_libraries(${target_name} PRIVATE ${ARG_EXTRA_LINK_LIBRARIES} torch ${TORCH_PYTHON_LIBRARY})
   endif()
